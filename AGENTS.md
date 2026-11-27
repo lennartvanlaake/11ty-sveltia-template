@@ -1,147 +1,213 @@
-# AGENTS.md
+# Eleventy + Sveltia Template Guide
 
-Read this before changing the project.
+> This is a template repo. `authors/` and `posts/` are optional examples. If the source website has no authors or posts, delete those folders and their related layouts, listing pages, CMS collections, and nav entries. Do not invent content to keep them.
 
-## Mission
+## File map
 
-This repository is a small reference implementation of how this site should be built:
+| Path | Purpose |
+|---|---|
+| `pages/*.md` | Regular pages; layout and URL from `pages/pages.11tydata.js` |
+| `posts/*.md` | Posts; layout, URL, `post` tag from `posts/posts.11tydata.js` |
+| `authors/*.md` | Authors; layout, URL, `author` tag from `authors/authors.11tydata.js` |
+| `_includes/layouts/` | TSX layouts |
+| `_includes/components/` | Reusable TSX components |
+| `_data/settings.yml` | Site settings |
+| `eleventy.config.js` | Collections, passthrough copies, build config |
+| `admin/config.yml` | Sveltia CMS fields |
+| `_site/` | Generated output; never edit |
 
-- Eleventy 3
-- TSX templates rendered by jsx-async-runtime
-- Markdown content
-- Sveltia CMS in local-only mode
-- Bun for install and scripts
-- No host-specific deployment code
+## Rules
 
-Optimize for clarity and small diffs, not feature count.
+- Markdown is plain content. Never put Nunjucks, Liquid, or TSX in `.md` files.
+- Layout, URL, and tags belong in `*.11tydata.js`, not in `.tsx`.
+- Put computed values in `_data/helpers.js`, `*.11tydata.js`, or `eleventy.config.js`.
+- Use `{value}` for escaped text; use `html(content)` only for rendered Markdown.
+- No client-side JavaScript unless requested.
+- A new content type needs both Eleventy files and a Sveltia collection.
 
-## Non-goals
+## Add a new collection: pets
 
-- Do not add host-specific deployment code, forms, redirects, or configuration.
-- Do not add Nunjucks, Liquid, Pug, Handlebars, or another template language.
-- Do not add a client-side framework. TSX is build-time only.
-- Do not add client-side JavaScript unless the user explicitly asks for it.
-- Do not add a CSS framework or a build step for CSS.
-- Do not add a dependency without a clear, documented reason.
-- Do not put template syntax inside Markdown content files.
+Goal: `/pets/` lists pets and each pet has `/pets/<slug>/`. Both the listing and individual pets must work in Eleventy and Sveltia.
 
-## Commands
+### 1. Add directory data
+
+Create `pets/pets.11tydata.js`:
+
+```js
+export default {
+  layout: "layouts/pet.tsx",
+  tags: ["pet"],
+  permalink: (data) => `/pets/${data.page.fileSlug}/`,
+};
+```
+
+`tags: ["pet"]` creates `collections.pet` automatically. No `eleventy.config.js` change is needed for a simple list.
+
+### 2. Add a sample pet
+
+Create `pets/rover.md`:
+
+```md
+---
+name: Rover
+species: Dog
+image: /assets/img/rover.jpg
+imageAltText: Rover the dog
+---
+Rover is a friendly dog.
+```
+
+### 3. Extend template types
+
+Edit `_includes/types.ts`:
+
+- Add `species?: string;` to `PageData`.
+- Add `species?: string;` to `CollectionItem["data"]`.
+- Add `pet: CollectionItem[];` to `PageData["collections"]`.
+
+### 4. Add the detail layout
+
+Create `_includes/layouts/pet.tsx`:
+
+```tsx
+import { html } from "jsx-async-runtime";
+import { BackLink } from "../components/back-link";
+import { Base } from "./base";
+import type { PageData } from "../types";
+
+export default function Pet(data: PageData) {
+  const name = data.name ?? data.title ?? "";
+
+  return (
+    <Base {...data} section="pets">
+      <h1>{name}</h1>
+      {data.species && <p>{data.species}</p>}
+      {data.image && (
+        <img
+          src={data.image}
+          alt={data.imageAltText || name}
+          loading="lazy"
+          decoding="async"
+        />
+      )}
+      {html(data.content ?? "")}
+      <BackLink href="/pets/" label="Pets" />
+    </Base>
+  );
+}
+```
+
+### 5. Add the listing layout
+
+Create `_includes/layouts/pets.tsx`:
+
+```tsx
+import { Base } from "./base";
+import type { PageData } from "../types";
+
+export default function Pets(data: PageData) {
+  return (
+    <Base {...data} section="pets">
+      <h1>{data.title}</h1>
+      <ul>
+        {data.collections.pet.map((pet) => (
+          <li>
+            <a href={pet.url}>{pet.data.name}</a>
+            {pet.data.species && ` — ${pet.data.species}`}
+          </li>
+        ))}
+      </ul>
+    </Base>
+  );
+}
+```
+
+### 6. Add the listing page
+
+Create `pages/pets.md`:
+
+```md
+---
+title: Pets
+description: All pets.
+layout: layouts/pets.tsx
+permalink: /pets/index.html
+eleventyNavigation:
+  key: pets
+  title: Pets
+  order: 4
+---
+```
+
+Do not create a separate Sveltia file collection for this page. The existing `pages` collection already edits `pages/pets.md`; the layout override stays in front matter, following the `pages/blog.md` pattern.
+
+### 7. Add the Sveltia collection
+
+Append to `admin/config.yml` under `collections:`:
+
+```yaml
+  - name: "pets"
+    label: "Pets"
+    label_singular: "Pet"
+    folder: "pets"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "Name", name: "name", widget: "string" }
+      - { label: "Species", name: "species", widget: "string" }
+      - {
+          label: "Image",
+          name: "image",
+          widget: "image",
+          required: false,
+          hint: "Optional pet photo uploaded to assets/img.",
+        }
+      - {
+          label: "Image Alt Text",
+          name: "imageAltText",
+          widget: "string",
+          required: false,
+        }
+      - { label: "Body", name: "body", widget: "markdown" }
+```
+
+CMS field names must match Markdown front matter names exactly. `body` is the Markdown body. `pets/pets.11tydata.js` supplies layout, URL, and tag, so those are not CMS fields.
+
+### 8. Optional custom ordering
+
+Only if the simple tag collection is insufficient, add a collection in `eleventy.config.js`:
+
+```js
+eleventyConfig.addCollection("petsBySpecies", (collection) =>
+  collection
+    .getFilteredByTag("pet")
+    .sort((a, b) => a.data.name.localeCompare(b.data.name)),
+);
+```
+
+Then read `data.collections.petsBySpecies` in the listing layout.
+
+## Verify
 
 ```sh
-bun install
-bun run serve
 bun run build
-bun run debug
 bun run typecheck
 bun test
 ```
 
-The build writes to `_site/`. Never edit `_site/`; it is generated output.
+Check:
 
-## Tests
-
-`bun test` runs the `tests/cms` suite.
-
-- `config.test.ts` validates `admin/config.yml` against the Sveltia schema and checks paths/media settings.
-- `real-site.test.ts` builds the real site and checks core output files.
-- `cms-flow.test.ts` creates a temporary fixture site from the CMS field definitions, builds it with the real layouts, and checks that each entity renders.
-
-Tests must stay content-independent. Do not assert sample names, slugs, or body text from the repository. Generate fixture values from the CMS config instead.
-
-## Architecture
-
-- `pages/`, `posts/`, and `authors/` contain Markdown content.
-- `_includes/layouts/` contains page-level TSX layouts.
-- `_includes/components/` contains reusable TSX components.
-- `_data/` contains global data and presentation helpers.
-- `*.11tydata.js` files define per-directory defaults: layout, URL, and tags.
-- `eleventy.config.js` defines collections, passthrough copies, and template engines.
-- `admin/` is copied as-is and contains the Sveltia CMS.
-- `assets/img/` is copied as-is and is the CMS media folder.
-
-The flow is:
-
-1. Markdown provides content and front matter.
-2. Directory data files provide shared layout, URL, and tags.
-3. Eleventy builds collections.
-4. TSX layouts and components render HTML.
-5. Helpers format dates and slugs.
-
-## TSX rules
-
-Use TSX only. Components are functions rendered to strings by `jsx-async-runtime`.
-
-```tsx
-{value}                    escaped text
-<h1>{title}</h1>           element
-{condition && <p>...</p>}  conditional
-{html(content)}            rendered Markdown (raw)
-```
-
-Rules:
-
-- Use `{value}` by default; text and attributes are escaped.
-- Use `html()` only for rendered Markdown (`content`) and the stylesheet.
-- Type props with `PageData` from `_includes/types.ts`.
-- Pass data to components explicitly as props.
-- Do not put YAML front matter in `.tsx` files. Put layout data in `*.11tydata.js`.
-- Do not fetch data, sort collections, build slugs, or format dates inside templates. Put that logic in `_data/helpers.js`, a `*.11tydata.js` file, or `eleventy.config.js`.
-- Do not add client-side JavaScript or a client-side framework.
-- Do not introduce Nunjucks, Liquid, or another template language.
-- Build with Bun. `bun run build` compiles the TSX templates.
-
-## Content rules
-
-New page:
-
-- Create `pages/<slug>.md`.
-- Include `title` and `description`.
-- Add `eleventyNavigation` only if it belongs in the main navigation.
-- Layout and URL come from `pages/pages.11tydata.js`.
-- Override `permalink` in front matter only when the page needs a special URL.
-
-New post:
-
-- Create `posts/<slug>.md`.
-- Include `title`, `date`, `author`, and a Markdown body.
-- Optional fields: `summary`, `image`, `imageAltText`.
-- Layout, URL, and the internal `post` tag come from `posts/posts.11tydata.js`.
-
-New author:
-
-- Create `authors/<slug>.md`.
-- Include `name` and a short bio body.
-- The URL is derived from the display name.
-
-When adding or renaming a front matter field, update all of these together:
-
-1. The sample Markdown file.
-2. The relevant `*.11tydata.js` file, if needed.
-3. `admin/config.yml`.
-4. `docs/content.md`.
-
-## Styling rules
-
-- Keep all CSS in `_includes/assets/css/site.css`.
-- Use the existing design tokens in `:root`.
-- Keep the layout responsive with CSS grid and `max-width`.
-- Preserve the skip link and visible focus styles.
-- Use semantic HTML: `header`, `nav`, `main`, `article`, `footer`, `time`.
-- Every image needs meaningful `alt` text.
-- Do not add inline styles.
-
-## Definition of done
-
-Before finishing a change:
-
-- `bun run build` passes.
-- `bun run typecheck` passes.
-- `bun test` passes.
-- `_site/index.html` exists.
-- New content produces the expected URL.
+- `_site/pets/index.html` exists and lists pets.
+- `_site/pets/rover/index.html` exists and shows the pet.
 - `_site/admin/config.yml` exists.
-- CMS fields match the Markdown front matter.
-- Internal links point to existing pages.
-- No host-specific deployment code remains.
-- No client-side JavaScript was added.
-- No Nunjucks or Liquid syntax was introduced.
+- `bun test` validates `admin/config.yml` against the Sveltia schema.
+- Markdown front matter and CMS field names match.
+
+## Common mistakes
+
+- Adding a CMS collection without `pets/pets.11tydata.js`: no layout or URL.
+- Adding `pets/*.md` without `tags: ["pet"]`: the listing is empty.
+- Forgetting `_includes/types.ts`: TypeScript errors.
+- Mismatching CMS and front matter field names: data does not render.
+- Editing `_site/`: it is overwritten by the next build.
+- Adding template syntax or client-side JavaScript: violates the starter contract.
