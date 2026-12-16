@@ -1,38 +1,39 @@
-import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, writeFileSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+import { createHash, randomUUID } from "node:crypto";
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import yaml from "js-yaml";
 import { jsxToString } from "jsx-async-runtime";
 
 const bundleDir = join(process.cwd(), ".cache", "tsx");
+const tmpDir = join(bundleDir, ".tmp");
 let buildVersion = 0;
 
-async function loadTemplate(inputPath) {
-  const result = await Bun.build({
-    entrypoints: [inputPath],
-    target: "bun",
-    format: "esm",
-    write: false,
-  });
+function loadTemplate(inputPath) {
+  const tmpfile = join(tmpDir, `${randomUUID()}.mjs`);
 
-  if (!result.success) {
-    const details = result.logs
-      .map((log) => log.message ?? String(log))
-      .join("\n");
-    throw new Error(`Could not compile ${inputPath}:\n${details}`);
+  try {
+    execFileSync("bun", [
+      "build",
+      inputPath,
+      "--target", "bun",
+      "--format", "esm",
+      "--outfile", tmpfile,
+    ], { timeout: 30_000 });
+
+    const code = readFileSync(tmpfile, "utf-8");
+    const hash = createHash("sha1").update(code).digest("hex");
+    const outfile = join(bundleDir, `${hash}.mjs`);
+
+    if (!existsSync(outfile)) {
+      writeFileSync(outfile, code);
+    }
+
+    return import(pathToFileURL(outfile).href).then((mod) => mod.default);
+  } finally {
+    rmSync(tmpfile, { force: true });
   }
-
-  const code = await result.outputs[0].text();
-  const hash = createHash("sha1").update(code).digest("hex");
-  const outfile = join(bundleDir, `${hash}.mjs`);
-
-  if (!existsSync(outfile)) {
-    writeFileSync(outfile, code);
-  }
-
-  const mod = await import(pathToFileURL(outfile).href);
-  return mod.default;
 }
 
 /**
@@ -45,24 +46,19 @@ async function loadTemplate(inputPath) {
  * - No minification, image pipeline, or client-side JavaScript.
  */
 export default function (eleventyConfig) {
-  if (typeof Bun === "undefined") {
-    throw new Error(
-      "This project must be built with Bun so .tsx templates can be compiled. Run `bun run build`.",
-    );
-  }
-
   mkdirSync(bundleDir, { recursive: true });
+  mkdirSync(tmpDir, { recursive: true });
 
   eleventyConfig.on("beforeBuild", () => {
     buildVersion += 1;
   });
 
   /**
-   * Compile TSX templates with Bun.
+   * Compile TSX templates via `bun build`.
    *
    * Each template is bundled into .cache/tsx so imported components are
    * re-read on every build. Bundles are content-addressed so changed
-   * components get a new path instead of Bun's cached module.
+   * components get a new path instead of the module cache.
    */
   eleventyConfig.addExtension("tsx", {
     compile: async (_content, inputPath) => {
