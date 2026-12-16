@@ -19,6 +19,11 @@ export type NavEntry = {
   };
 };
 
+export type Ingredient = {
+  item: string;
+  amount: string;
+};
+
 export type CollectionItem = {
   url: string;
   date: Date;
@@ -28,6 +33,12 @@ export type CollectionItem = {
     image?: string;
     imageAltText?: string;
     name?: string;
+    description?: string;
+    ingredients?: Ingredient[];
+    steps?: string[];
+    prepTime?: string;
+    cookTime?: string;
+    servings?: number;
   };
 };
 
@@ -41,6 +52,11 @@ export type PageData = {
   imageAltText?: string;
   name?: string;
   content?: string;
+  ingredients?: Ingredient[];
+  steps?: string[];
+  prepTime?: string;
+  cookTime?: string;
+  servings?: number;
   page: {
     url: string;
     date: Date;
@@ -49,6 +65,7 @@ export type PageData = {
     nav: NavEntry[];
     post: CollectionItem[];
     author: CollectionItem[];
+    recipe: CollectionItem[];
     myAuthors: Record<string, CollectionItem[]>;
   };
   settings: SiteSettings;
