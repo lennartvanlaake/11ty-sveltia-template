@@ -121,6 +121,52 @@ collections:
           hint: "A short author bio.",
         }
 
+  # Recipes are Markdown files in recipes/ with structured front matter.
+  # No body field is shown — all data lives in YAML lists.
+  - name: "recipes"
+    label: "Recipes"
+    label_singular: "Recipe"
+    icon: "food"
+    folder: "recipes"
+    create: true
+    slug: "{{fields.title}}"
+    fields:
+      - { label: "Title", name: "title", widget: "string" }
+      - {
+          label: "Description",
+          name: "description",
+          widget: "text",
+          required: false,
+        }
+      - {
+          label: "Image",
+          name: "image",
+          widget: "image",
+          required: false,
+          hint: "Optional photo of the finished dish.",
+        }
+      - {
+          label: "Image Alt Text",
+          name: "imageAltText",
+          widget: "string",
+          required: false,
+        }
+      - label: "Ingredients"
+        name: "ingredients"
+        widget: "list"
+        fields:
+          - { label: "Item", name: "item", widget: "string" }
+          - { label: "Amount", name: "amount", widget: "string" }
+      - {
+          label: "Steps",
+          name: "steps",
+          widget: "list",
+          field: { label: "Step", name: "step", widget: "text" },
+        }
+      - { label: "Prep Time", name: "prepTime", widget: "string" }
+      - { label: "Cook Time", name: "cookTime", widget: "string" }
+      - { label: "Servings", name: "servings", widget: "number", value_type: "int" }
+
   # Site settings live in _data/settings.yml.
   - name: "settings"
     label: "Settings"
