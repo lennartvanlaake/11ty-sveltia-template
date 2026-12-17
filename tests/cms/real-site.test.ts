@@ -8,20 +8,23 @@ beforeAll(() => {
 });
 
 test("Eleventy compiles the real site", () => {
-  // Always expected
+  // Always expected.
   const expectedFiles = [
     "index.html",
     "404.html",
     "admin/config.yml",
   ];
 
-  // Optional pages — only check if source content exists
-  for (const page of ["pages/blog.md", "pages/authors.md", "pages/recipes.md", "pages/search.md"]) {
-    if (existsSync(join(repoRoot, page))) {
-      const output = page
-        .replace("pages/", "")
-        .replace(".md", "/index.html")
-        .replace("blog", "posts");
+  // Optional listing pages — check only if source content exists.
+  const listings: Record<string, string> = {
+    "pages/blog.md": "posts/index.html",
+    "pages/authors.md": "authors/index.html",
+    "pages/recipes.md": "recipes/index.html",
+    "pages/search.md": "search/index.html",
+  };
+
+  for (const [source, output] of Object.entries(listings)) {
+    if (existsSync(join(repoRoot, source))) {
       expectedFiles.push(output);
     }
   }

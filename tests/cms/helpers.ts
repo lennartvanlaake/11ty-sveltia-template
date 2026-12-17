@@ -73,21 +73,28 @@ export type FixtureTokens = {
   settingsUrl: string;
 };
 
+export type CreatedPage = {
+  url: string;
+  title: string;
+  body: string;
+};
+
 export type FixtureSite = {
   root: string;
   siteDir: string;
   tokens: FixtureTokens;
+  pages: CreatedPage[];
   cleanup: () => void;
 };
 
 export const repoRoot = fileURLToPath(new URL("../..", import.meta.url));
 
-export function collectionExists(config: CmsConfig, name: string): boolean {
-  return config.collections.some((c) => c.name === name);
-}
-
 export function loadCmsConfig(): CmsConfig {
   return load(readFileSync(join(repoRoot, "admin/config.yml"), "utf8")) as CmsConfig;
+}
+
+export function collectionExists(config: CmsConfig, name: string): boolean {
+  return config.collections.some((c) => c.name === name);
 }
 
 export function readMarkdown(filePath: string): {
@@ -272,14 +279,15 @@ function makeTokens(): FixtureTokens {
  * Builds a throwaway Eleventy site using the real config and layouts.
  *
  * The content is generated from the CMS field definitions, so the test is
- * independent of the repository's sample content. Renaming a sample author
- * or editing any other real content value does not affect this fixture.
+ * independent of the repository's sample content. Only creates content for
+ * CMS collections that actually exist in admin/config.yml.
  */
 export function createFixtureSite(): FixtureSite {
   const config = loadCmsConfig();
   const tokens = makeTokens();
   const root = mkdtempSync(join(tmpdir(), "11ty-cms-flow-"));
   const cleanup = () => rmSync(root, { recursive: true, force: true });
+  const pages: CreatedPage[] = [];
 
   try {
     for (const name of ["_includes", "admin", "assets"]) {
@@ -292,46 +300,20 @@ export function createFixtureSite(): FixtureSite {
     cpSync(join(repoRoot, "package.json"), join(root, "package.json"));
     cpSync(join(repoRoot, "tsconfig.json"), join(root, "tsconfig.json"));
 
-    for (const name of ["pages", "posts", "authors"]) {
-      const dataFile = join(repoRoot, `${name}/${name}.11tydata.js`);
+    // Copy .11tydata.js files only if they exist.
+    for (const dir of ["pages", "posts", "authors"]) {
+      const dataFile = join(repoRoot, `${dir}/${dir}.11tydata.js`);
       if (existsSync(dataFile)) {
-        mkdirSync(join(root, name), { recursive: true });
-        cpSync(dataFile, join(root, `${name}/${name}.11tydata.js`));
+        mkdirSync(join(root, dir), { recursive: true });
+        cpSync(dataFile, join(root, `${dir}/${dir}.11tydata.js`));
       }
     }
 
     symlinkSync(join(repoRoot, "node_modules"), join(root, "node_modules"), "dir");
 
-    const settingsFields = fieldsFor(findCollection(config, "settings"));
     const pageFields = fieldsFor(findCollection(config, "pages"));
+    const settingsFields = fieldsFor(findCollection(config, "settings"));
 
-    writeYaml(
-      join(root, "_data", "settings.yml"),
-      valuesFor(settingsFields, {
-        title: tokens.settingsTitle,
-        description: tokens.settingsDescription,
-        url: tokens.settingsUrl,
-      }),
-    );
-
-    // Create fixture pages from the CMS page fields.
-    writeMarkdown(
-      join(root, "pages", "about.md"),
-      valuesFor(pageFields, {
-        title: tokens.pageTitle,
-        description: tokens.pageDescription,
-      }),
-      tokens.pageBody,
-    );
-
-    const homeData = valuesFor(pageFields, {
-      title: tokens.homeTitle,
-      description: tokens.pageDescription,
-    });
-    homeData.permalink = "/";
-    writeMarkdown(join(root, "pages", "home.md"), homeData, tokens.homeBody);
-
-    // If the CMS has an "authors" collection, create a fixture author.
     if (collectionExists(config, "authors")) {
       const authorFields = fieldsFor(findCollection(config, "authors"));
 
@@ -343,8 +325,13 @@ export function createFixtureSite(): FixtureSite {
         }),
         tokens.authorBody,
       );
+      pages.push({
+        url: `/authors/${tokens.authorSlug}/`,
+        title: tokens.authorName,
+        body: tokens.authorBody,
+      });
 
-      // Create authors listing page.
+      // Authors listing page.
       const authorsData = valuesFor(pageFields, {
         title: "Authors",
         description: "All authors.",
@@ -352,9 +339,9 @@ export function createFixtureSite(): FixtureSite {
       authorsData.layout = "layouts/authors.tsx";
       authorsData.permalink = "/authors/index.html";
       writeMarkdown(join(root, "pages", "authors.md"), authorsData, "");
+      pages.push({ url: "/authors/", title: "Authors", body: "" });
     }
 
-    // If the CMS has a "posts" collection, create a fixture post.
     if (collectionExists(config, "posts")) {
       const postFields = fieldsFor(findCollection(config, "posts"));
 
@@ -368,8 +355,13 @@ export function createFixtureSite(): FixtureSite {
         }),
         tokens.postBody,
       );
+      pages.push({
+        url: `/posts/${tokens.postSlug}/`,
+        title: tokens.postTitle,
+        body: tokens.postBody,
+      });
 
-      // Create blog listing page.
+      // Blog listing page.
       const blogData = valuesFor(pageFields, {
         title: tokens.blogTitle,
         description: tokens.pageDescription,
@@ -377,7 +369,45 @@ export function createFixtureSite(): FixtureSite {
       blogData.layout = "layouts/blog.tsx";
       blogData.permalink = "/posts/index.html";
       writeMarkdown(join(root, "pages", "blog.md"), blogData, tokens.blogBody);
+      pages.push({ url: "/posts/", title: tokens.blogTitle, body: tokens.blogBody });
     }
+
+    // Always create the about page.
+    writeMarkdown(
+      join(root, "pages", "about.md"),
+      valuesFor(pageFields, {
+        title: tokens.pageTitle,
+        description: tokens.pageDescription,
+      }),
+      tokens.pageBody,
+    );
+    pages.push({
+      url: "/about/",
+      title: tokens.pageTitle,
+      body: tokens.pageBody,
+    });
+
+    // Always create the home page.
+    const homeData = valuesFor(pageFields, {
+      title: tokens.homeTitle,
+      description: tokens.pageDescription,
+    });
+    homeData.permalink = "/";
+    writeMarkdown(join(root, "pages", "home.md"), homeData, tokens.homeBody);
+    pages.push({
+      url: "/",
+      title: tokens.homeTitle,
+      body: tokens.homeBody,
+    });
+
+    writeYaml(
+      join(root, "_data", "settings.yml"),
+      valuesFor(settingsFields, {
+        title: tokens.settingsTitle,
+        description: tokens.settingsDescription,
+        url: tokens.settingsUrl,
+      }),
+    );
 
     runBuild(root);
 
@@ -385,6 +415,7 @@ export function createFixtureSite(): FixtureSite {
       root,
       siteDir: join(root, "_site"),
       tokens,
+      pages,
       cleanup,
     };
   } catch (error) {
