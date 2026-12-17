@@ -4,13 +4,13 @@ This repo has two branches:
 
 | Branch | Purpose |
 |---|---|
-| `main` | Full template with example content (posts, authors, recipes). Use this to explore the template or as a starting point. |
-| `skeleton` | Cleaned-up starting point without example content. Use this when building a new site from scratch. |
+| `main` | Clean starting point without example content. Use this when building a new site from scratch. |
+| `examples` | Full template with example content (posts, authors, recipes, Alpine demos). Switch here to see patterns in action. |
 
 ## Switching branches
 
 ```sh
-git switch skeleton
+git switch examples
 ```
 
 To switch back:
@@ -19,47 +19,41 @@ To switch back:
 git switch main
 ```
 
-## What's different on `skeleton`
+## What's different on `main` (vs `examples`)
 
-The skeleton branch removes all example content but keeps the infrastructure intact.
+The main branch removes all example content but keeps the infrastructure intact.
 
 ### Removed
 
 | Path | Reason |
 |---|---|
-| `posts/` | Example blog post |
-| `authors/` | Example author |
-| `recipes/` | Example recipe |
-| `pages/blog.md` | Blog listing page (no posts to list) |
-| `pages/authors.md` | Authors listing page (no authors to list) |
-| `pages/recipes.md` | Recipes listing page (no recipes to list) |
-| `pages/search.md` | Search page (no content to search) |
-| Corresponding nav entries | Removed from the listing pages' front matter |
+| `posts/`, `authors/`, `recipes/` | Example content folders |
+| `pages/blog.md`, `pages/authors.md`, `pages/recipes.md`, `pages/search.md`, `pages/about.md` | Example listing pages |
+| `_includes/layouts/author.tsx`, `authors.tsx`, `blog.tsx`, `post.tsx`, `recipe.tsx`, `recipes.tsx` | Unused example layouts |
+| `_includes/components/back-link.tsx`, `post-list.tsx`, `omni-search.tsx` | Unused example components |
 | CMS collections for posts, authors, recipes | Removed from `admin/config.yml` |
-| `pages` collection in `eleventy.config.js` | Only existed for search |
-| `myAuthors` collection in `eleventy.config.js` | Only grouped posts by author |
+| `pages`, `myAuthors` collections | Removed from `eleventy.config.js` |
+| `assets/img/jane-doe.*` | Example images |
 
 ### Kept unchanged
 
 | Path | Reason |
 |---|---|
-| `pages/about.md` | Not example content; legitimate starting page |
-| `pages/home.md` | Placeholder homepage you can adapt |
-| `_includes/layouts/` | All layouts (needed for new content) |
-| `_includes/components/` | All components (needed for new content) |
-| `_includes/types.ts` | Type definitions (needed for new content) |
-| `_includes/assets/css/site.css` | Styles |
+| `pages/home.md` | Minimal homepage (no body, no nav link) |
+| `_includes/layouts/base.tsx`, `page.tsx` | Core page layout |
+| `_includes/components/nav.tsx`, `footer.tsx`, `head.tsx` | Core components (all minimal, no content steering) |
+| `_includes/types.ts` | Stripped to only used types |
+| `_includes/assets/css/site.css` | Minimal defaults only |
 | `eleventy.config.js` | Build config (minus example collections) |
-| `admin/config.yml` | CMS config (minus example collections) |
+| `admin/config.yml` | CMS config (pages + settings only) |
 | `docs/` | All documentation |
-| `assets/img/` | Static assets directory |
 
 ## Recovering examples
 
-If you're on `skeleton` and need a reference, switch to `main` temporarily to inspect any file:
+If you need a reference, switch to `examples` temporarily:
 
 ```sh
-git switch main
+git switch examples
 cat posts/hello-world.md  # read an example
-git switch skeleton       # switch back
+git switch main           # switch back
 ```

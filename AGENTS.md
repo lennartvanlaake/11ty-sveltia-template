@@ -4,7 +4,7 @@ Static site template with TSX layouts, Markdown content, Sveltia CMS, and Alpine
 
 Read ONLY the doc(s) relevant to your task. Do NOT read `docs/config.md`, `_includes/`, `eleventy.config.js`, `admin/`, or any source files unless your task directly involves changing them.
 
-This is the `skeleton` branch — no example content. If you need a reference, switch to `main` temporarily: `git switch main`. See `docs/branches.md` for details.
+This is the `main` branch — ready to build from scratch. If you need example patterns as a reference, switch to the `examples` branch: `git switch examples`. See `docs/branches.md` for details.
 
 ## Doc reference
 
