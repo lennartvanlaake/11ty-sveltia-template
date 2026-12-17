@@ -68,40 +68,45 @@ For heavier client-side libraries (maps, charts, rich embeds), load the library 
 
 ### Pattern
 
-1. Add the library's CSS via `@import` in the layout's co-located `.css` file.
+1. Load the library's CSS via a `<link rel="stylesheet">` tag in the layout TSX.
 2. Load the library JS via a `<script src="...">` tag in the layout TSX.
-3. Initialise the library in an inline `<script>` on `DOMContentLoaded`.
+3. Initialise the library in an inline `<script>` (no `DOMContentLoaded` needed — the script runs after the div and library are loaded).
 
 ```tsx
 // _includes/layouts/<name>.tsx
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
-
-const css = readFileSync(
-  join(process.cwd(), "_includes/layouts/<name>.css"),
-  "utf8",
-);
+import { html } from "jsx-async-runtime";
+import { Base } from "./base";
+import type { PageData } from "../types";
 
 export default function Custom(data: PageData) {
   return (
     <Base {...data} section="custom">
-      <style>{css}</style>
+      <link
+        rel="stylesheet"
+        href="https://unpkg.com/some-library@1.2.3/dist/library.css"
+      />
 
       <div id="my-widget"></div>
 
       <script src="https://unpkg.com/some-library@1.2.3/dist/library.min.js"></script>
       <script>
         {html(`
-          document.addEventListener("DOMContentLoaded", function () {
-            // Initialise the library using data from the template
-            SomeLibrary.init("#my-widget", { option: "${data.someField}" });
-          });
+          SomeLibrary.init("#my-widget", { option: "${data.someField}" });
         `)}
       </script>
     </Base>
   );
 }
 ```
+
+### Example: Leaflet map on author pages
+
+`_includes/layouts/author.tsx` demonstrates this with a Leaflet map:
+
+- **CSS**: `<link rel="stylesheet" href="...">` in the layout (not `@import` in CSS — see warning in `docs/styling.md`)
+- **JS**: `<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js">` in the layout
+- **Init**: Inline script reads `data.latitude` / `data.longitude` from the author's front matter and creates a `L.map()` with a marker
+- **Conditional**: The map only renders when the author has coordinates set
 
 ### When to use this vs Alpine
 
