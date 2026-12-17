@@ -102,6 +102,14 @@ export default function (eleventyConfig) {
   });
 
   /**
+   * All pages (from pages/) as a named collection.
+   * Used by the omni-search component and the search results page.
+   */
+  eleventyConfig.addCollection("pages", (collection) =>
+    collection.getFilteredByGlob("pages/*.md"),
+  );
+
+  /**
    * Group posts by author name.
    *
    * Author pages use this to render "All posts by ..." without a database

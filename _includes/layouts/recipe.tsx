@@ -4,6 +4,8 @@ import { Base } from "./base";
 import type { PageData } from "../types";
 
 export default function Recipe(data: PageData) {
+  const hasSteps = data.steps && data.steps.length > 0;
+
   return (
     <Base {...data} section="recipe">
       <article>
@@ -39,12 +41,28 @@ export default function Recipe(data: PageData) {
           </>
         )}
 
-        {data.steps && data.steps.length > 0 && (
+        {hasSteps && (
           <>
             <h2>Steps</h2>
             <ol>
-              {data.steps.map((step) => (
-                <li>{step}</li>
+              {(data.steps ?? []).map((step, i) => (
+                <li
+                  x-data="{ open: false }"
+                  x-on:click="open = !open"
+                >
+                  <span
+                    class="fold-triangle"
+                    x-text="open ? '▾' : '▸'"
+                  >
+                  </span>{" "}
+                  <span x-show="!open" x-cloak>{step}</span>
+                  <div x-show="open" x-cloak>
+                    <p>{step}</p>
+                    <p class="step-detail">
+                      This is a hidden detail for step {i + 1}.
+                    </p>
+                  </div>
+                </li>
               ))}
             </ol>
           </>

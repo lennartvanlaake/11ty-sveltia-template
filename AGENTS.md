@@ -22,7 +22,9 @@
 - Layout, URL, and tags belong in `*.11tydata.js`, not in `.tsx`.
 - Put computed values in `_data/helpers.js`, `*.11tydata.js`, or `eleventy.config.js`.
 - Use `{value}` for escaped text; use `html(content)` only for rendered Markdown.
-- No client-side JavaScript unless requested.
+- No client-side JavaScript unless requested. When interactivity is needed, use Alpine.js via the script tag already in `Head`.
+- Alpine attributes (`x-data`, `x-show`, `x-on`, `x-model`, `x-cloak`, etc.) belong in TSX components and layouts only — never in `.md` front matter or Markdown content.
+- Mark Alpine-enhanced elements with `x-cloak` and add the CSS rule (`[x-cloak] { display: none !important; }`) to avoid FOUC.
 - A new content type needs both Eleventy files and a Sveltia collection.
 
 ## Add a new collection: pets
@@ -213,3 +215,5 @@ Check:
 - Mismatching CMS and front matter field names: data does not render.
 - Editing `_site/`: it is overwritten by the next build.
 - Adding template syntax or client-side JavaScript: violates the starter contract.
+- Putting Alpine attributes in `.md` files: Alpine is only in TSX templates.
+- Building a search page without the omni-search component or the `pages` collection in `eleventy.config.js`.
