@@ -31,19 +31,22 @@ export default function Author(data: PageData) {
 
       {hasCoords && (
         <>
+          <link
+            rel="stylesheet"
+            href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+            crossorigin=""
+          />
           <div id="author-map" class="author-map"></div>
           <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
           <script>
             {html(`
-              document.addEventListener("DOMContentLoaded", function () {
-                var map = L.map("author-map").setView([${lat}, ${lng}], 4);
-                L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-                  maxZoom: 18,
-                  attribution: "© <a href='https://openstreetmap.org/copyright'>OpenStreetMap</a>",
-                }).addTo(map);
-                L.marker([${lat}, ${lng}]).addTo(map)
-                  .bindPopup("${name}");
-              });
+              var map = L.map('author-map').setView([${lat}, ${lng}], 5);
+              L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                maxZoom: 18,
+                attribution: '&copy; <a href="https://openstreetmap.org/copyright">OpenStreetMap</a>'
+              }).addTo(map);
+              L.marker([${lat}, ${lng}]).addTo(map)
+                .bindPopup('${name}');
             `)}
           </script>
         </>

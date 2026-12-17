@@ -1,6 +1,4 @@
 /* Author layout — Leaflet map */
-@import url("https://unpkg.com/leaflet@1.9.4/dist/leaflet.css");
-
 .author-map {
   height: 400px;
   max-width: 100%;

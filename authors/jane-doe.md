@@ -1,7 +1,7 @@
 ---
 name: Jane Doe
 image: /assets/img/jane-doe.svg
-latitude: -82.8628
-longitude: 135.0000
+latitude: -77.85
+longitude: 166.67
 ---
 Jane writes the example content for this starter.
