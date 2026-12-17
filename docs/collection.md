@@ -154,20 +154,144 @@ Rules:
 - Do not add fields that are already supplied by `*.11tydata.js` (layout, tags, permalink).
 - Use `slug: "{{fields.<field>}}"` when the collection has no `title` field. `{{slug}}` can fall back to a random UUID.
 
-### 8. Verify
+## Variants
 
-```sh
-bun run build
-bun run typecheck
-bun test
+### A. Markdown body (blog posts, articles)
+
+Differences from the base steps above:
+
+**Sample content** — add `summary`, `date`, `author`:
+
+```md
+---
+title: Hello World
+date: 2025-01-01
+author: Jane Doe
+summary: A short summary.
+---
+Body text here.
 ```
 
-Check:
+**Types** — add to `CollectionItem["data"]` and `PageData`:
 
-- `bun test` validates `admin/config.yml`.
-- Front matter field names and CMS field names match.
-- If you added a listing page, `_site/<name>/index.html` exists.
-- If you added a detail page, `_site/<name>/<sample>/index.html` exists.
+```ts
+summary?: string;
+date?: string;
+author?: string;
+```
+
+**CMS** — include `body` with `widget: "markdown"`:
+
+```yaml
+- { label: "Title", name: "title", widget: "string" }
+- { label: "Publish Date", name: "date", widget: "datetime" }
+- { label: "Author", name: "author", widget: "string" }
+- { label: "Summary", name: "summary", widget: "text" }
+- { label: "Body", name: "body", widget: "markdown" }
+```
+
+**Layout** — render body with `html(data.content ?? "")`. Already included in the detail layout template above.
+
+### B. Structured data only (recipes, specs)
+
+Differences from the base steps above:
+
+**Directory data** — use `slugify` for URL from title:
+
+```js
+import { slugify } from "../_data/helpers.js";
+export default {
+  layout: "layouts/<name>.tsx",
+  tags: ["<name>"],
+  permalink: (data) => `/<name>/${slugify(data.title)}/`,
+};
+```
+
+**Sample content** — no body, all data in structured fields:
+
+```md
+---
+title: Foo Bars
+ingredients:
+  - item: Foo
+    amount: 2 cups
+steps:
+  - Mix and bake.
+---
+```
+
+**Types** — add sub-types for structured data:
+
+```ts
+export type Ingredient = { item: string; amount: string; };
+// In CollectionItem["data"] and PageData:
+ingredients?: Ingredient[];
+steps?: string[];
+```
+
+**CMS** — no `body` field; use `widget: "list"` for arrays:
+
+```yaml
+- { label: "Title", name: "title", widget: "string" }
+- label: "Ingredients"
+  name: "ingredients"
+  widget: "list"
+  fields:
+    - { label: "Item", name: "item", widget: "string" }
+    - { label: "Amount", name: "amount", widget: "string" }
+- label: "Steps"
+  name: "steps"
+  widget: "list"
+  field: { label: "Step", name: "step", widget: "text" }
+```
+
+**Layout** — render structured fields directly in TSX; `html(data.content ?? "")` renders nothing since body is empty.
+
+### C. Relation (authors, categories)
+
+Differences from the base steps above:
+
+**Directory data** — use `slugify`, computed title from `name`:
+
+```js
+import { slugify } from "../_data/helpers.js";
+export default {
+  layout: "layouts/<name>.tsx",
+  tags: ["<name>"],
+  permalink: (data) => `/<name>/${slugify(data.name)}/`,
+  eleventyComputed: {
+    title: (data) => data.name,
+    description: (data) => `Posts by ${data.name}.`,
+  },
+};
+```
+
+**Sample content** — use `name` instead of `title`:
+
+```md
+---
+name: Jane Doe
+---
+Jane is a writer.
+```
+
+**Types** — add `name?: string;` to both `CollectionItem["data"]` and `PageData`.
+
+**CMS** — use `name` as identifier, no `title` field:
+
+```yaml
+- { label: "Name", name: "name", widget: "string" }
+- { label: "Bio", name: "body", widget: "markdown" }
+```
+
+**Referencing from another collection** — use `widget: "relation"`:
+
+```yaml
+- { label: "Author", name: "author", widget: "relation",
+    collection: "authors", value_field: "name" }
+```
+
+**Grouping by relation** — add collection in `eleventy.config.js` to group items by the related field (see `docs/config.md` for the pattern).
 
 ## Optional: custom ordering
 
@@ -182,3 +306,18 @@ eleventyConfig.addCollection("<name>sByField", (collection) =>
 ```
 
 Then read `data.collections.<name>sByField` in the listing layout.
+
+## Verify
+
+```sh
+bun run build
+bun run typecheck
+bun test
+```
+
+Check:
+
+- `bun test` validates `admin/config.yml`.
+- Front matter field names and CMS field names match.
+- If you added a listing page, `_site/<name>/index.html` exists.
+- If you added a detail page, `_site/<name>/<sample>/index.html` exists.
