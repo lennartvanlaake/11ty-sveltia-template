@@ -66,6 +66,7 @@ export type PageData = {
     post: CollectionItem[];
     author: CollectionItem[];
     recipe: CollectionItem[];
+    pages: CollectionItem[];
     myAuthors: Record<string, CollectionItem[]>;
   };
   settings: SiteSettings;

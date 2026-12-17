@@ -1,3 +1,4 @@
+import { html } from "jsx-async-runtime";
 import type { NavEntry } from "../types";
 
 type NavProps = {
@@ -7,8 +8,17 @@ type NavProps = {
 
 export function Nav({ entries, currentUrl }: NavProps) {
   return (
-    <nav aria-label="Main">
-      <ul>
+    <nav aria-label="Main" x-data="{ open: false }">
+      <span
+        class="nav-toggle"
+        x-on:click="open = !open"
+        x-text="open ? '✕' : '☰'"
+      >
+      </span>
+      <ul
+        class="nav-links"
+        x-bind:class="open ? 'nav-open' : ''"
+      >
         {entries.map((entry) => (
           <li>
             <a

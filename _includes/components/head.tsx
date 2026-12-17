@@ -25,6 +25,10 @@ export function Head({ title, description, generator, settings }: HeadProps) {
       <title>{title || settings.title}</title>
       <meta name="description" content={description || settings.description} />
       <style>{html(css)}</style>
+      <script
+        defer
+        src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"
+      ></script>
     </head>
   );
 }
