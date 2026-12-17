@@ -16,6 +16,7 @@ Templates are TSX files that render to HTML at build time.
 - Do not put template logic in `.md` files. Layout, URL, and tags belong in `*.11tydata.js`.
 - Use TypeScript types from `_includes/types.ts`. Import `PageData` for layout props, `CollectionItem` for list items.
 - Every layout receives the full `PageData` object. Spread it into `Base`: `<Base {...data} section="<name>">`.
+- For third-party libraries (maps, charts), load the CSS via `@import` in a co-located `.css` file and the JS via `<script src="">` in the layout TSX (see `docs/frontend.md`).
 
 ## Adding a new layout
 

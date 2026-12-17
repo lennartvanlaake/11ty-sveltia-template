@@ -115,6 +115,22 @@ collections:
           hint: "Optional author photo.",
         }
       - {
+          label: "Latitude",
+          name: "latitude",
+          widget: "number",
+          required: false,
+          step: 0.0001,
+          hint: "For showing the author's location on a map.",
+        }
+      - {
+          label: "Longitude",
+          name: "longitude",
+          widget: "number",
+          required: false,
+          step: 0.0001,
+          hint: "For showing the author's location on a map.",
+        }
+      - {
           label: "Description",
           name: "body",
           widget: "markdown",

@@ -34,6 +34,8 @@ export type CollectionItem = {
     imageAltText?: string;
     name?: string;
     description?: string;
+    latitude?: number;
+    longitude?: number;
     ingredients?: Ingredient[];
     steps?: string[];
     prepTime?: string;
@@ -52,6 +54,8 @@ export type PageData = {
   imageAltText?: string;
   name?: string;
   content?: string;
+  latitude?: number;
+  longitude?: number;
   ingredients?: Ingredient[];
   steps?: string[];
   prepTime?: string;

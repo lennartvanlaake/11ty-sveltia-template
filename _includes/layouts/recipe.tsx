@@ -1,13 +1,21 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { html } from "jsx-async-runtime";
 import { BackLink } from "../components/back-link";
 import { Base } from "./base";
 import type { PageData } from "../types";
+
+const css = readFileSync(
+  join(process.cwd(), "_includes/layouts/recipe.css"),
+  "utf8",
+);
 
 export default function Recipe(data: PageData) {
   const hasSteps = data.steps && data.steps.length > 0;
 
   return (
     <Base {...data} section="recipe">
+      <style>{css}</style>
       <article>
         <h1>{data.title}</h1>
 

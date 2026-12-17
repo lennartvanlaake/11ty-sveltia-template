@@ -61,3 +61,53 @@ bun run typecheck
 ```
 
 Check that the interactive feature works in the browser.
+
+## Using third-party libraries (non-Alpine)
+
+For heavier client-side libraries (maps, charts, rich embeds), load the library only on the pages that need it by adding `<script>` and `<link>` tags directly in the layout TSX file. The library is not bundled — it loads from a CDN at runtime.
+
+### Pattern
+
+1. Add the library's CSS via `@import` in the layout's co-located `.css` file.
+2. Load the library JS via a `<script src="...">` tag in the layout TSX.
+3. Initialise the library in an inline `<script>` on `DOMContentLoaded`.
+
+```tsx
+// _includes/layouts/<name>.tsx
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+
+const css = readFileSync(
+  join(process.cwd(), "_includes/layouts/<name>.css"),
+  "utf8",
+);
+
+export default function Custom(data: PageData) {
+  return (
+    <Base {...data} section="custom">
+      <style>{css}</style>
+
+      <div id="my-widget"></div>
+
+      <script src="https://unpkg.com/some-library@1.2.3/dist/library.min.js"></script>
+      <script>
+        {html(`
+          document.addEventListener("DOMContentLoaded", function () {
+            // Initialise the library using data from the template
+            SomeLibrary.init("#my-widget", { option: "${data.someField}" });
+          });
+        `)}
+      </script>
+    </Base>
+  );
+}
+```
+
+### When to use this vs Alpine
+
+| Alpine | External library |
+|---|---|
+| Lightweight interactivity (toggles, filters, search) | Heavy feature (maps, charts, carousels, rich editors) |
+| No extra network request | Library loaded from CDN on demand |
+| State managed with `x-data` | State managed by library API |
+| Works on every page (global Alpine CDN) | Loaded only on specific pages |

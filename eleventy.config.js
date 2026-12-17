@@ -1,38 +1,30 @@
 import { execFileSync } from "node:child_process";
-import { createHash, randomUUID } from "node:crypto";
-import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { randomUUID } from "node:crypto";
+import { mkdirSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import yaml from "js-yaml";
 import { jsxToString } from "jsx-async-runtime";
 
-const bundleDir = join(process.cwd(), ".cache", "tsx");
-const tmpDir = join(bundleDir, ".tmp");
+const cacheDir = join(process.cwd(), ".cache", "tsx");
 let buildVersion = 0;
 
-function loadTemplate(inputPath) {
-  const tmpfile = join(tmpDir, `${randomUUID()}.mjs`);
+async function loadTemplate(inputPath) {
+  const outfile = join(cacheDir, `${randomUUID()}.mjs`);
+
+  execFileSync("bun", [
+    "build",
+    inputPath,
+    "--target", "bun",
+    "--format", "esm",
+    "--outfile", outfile,
+  ], { timeout: 30_000 });
 
   try {
-    execFileSync("bun", [
-      "build",
-      inputPath,
-      "--target", "bun",
-      "--format", "esm",
-      "--outfile", tmpfile,
-    ], { timeout: 30_000 });
-
-    const code = readFileSync(tmpfile, "utf-8");
-    const hash = createHash("sha1").update(code).digest("hex");
-    const outfile = join(bundleDir, `${hash}.mjs`);
-
-    if (!existsSync(outfile)) {
-      writeFileSync(outfile, code);
-    }
-
-    return import(pathToFileURL(outfile).href).then((mod) => mod.default);
+    const mod = await import(pathToFileURL(outfile).href);
+    return mod.default;
   } finally {
-    rmSync(tmpfile, { force: true });
+    rmSync(outfile, { force: true });
   }
 }
 
@@ -46,19 +38,19 @@ function loadTemplate(inputPath) {
  * - No minification, image pipeline, or client-side JavaScript.
  */
 export default function (eleventyConfig) {
-  mkdirSync(bundleDir, { recursive: true });
-  mkdirSync(tmpDir, { recursive: true });
+  mkdirSync(cacheDir, { recursive: true });
 
   eleventyConfig.on("beforeBuild", () => {
     buildVersion += 1;
+    rmSync(cacheDir, { recursive: true, force: true });
+    mkdirSync(cacheDir, { recursive: true });
   });
 
   /**
    * Compile TSX templates via `bun build`.
    *
-   * Each template is bundled into .cache/tsx so imported components are
-   * re-read on every build. Bundles are content-addressed so changed
-   * components get a new path instead of the module cache.
+   * Each template is bundled to a temporary file and imported fresh. The
+   * temporary file is removed after import so no stale cache accumulates.
    */
   eleventyConfig.addExtension("tsx", {
     compile: async (_content, inputPath) => {
