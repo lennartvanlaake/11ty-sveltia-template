@@ -134,6 +134,10 @@ export default function (eleventyConfig) {
   });
 
   // Copy static files unchanged. The CMS and uploaded media are not templates.
+  // Exclude docs/ from Eleventy's input glob so docs aren't built as pages.
+  eleventyConfig.ignores.add("docs/**");
+
+  // Copy static files unchanged. The CMS and uploaded media are not templates.
   eleventyConfig.addPassthroughCopy("admin");
   eleventyConfig.addPassthroughCopy("assets/img");
 
