@@ -9,8 +9,5 @@ eleventyNavigation:
 ---
 This is a small, readable Eleventy site with a local Sveltia CMS.
 
-- [Read the blog](/posts/)
 - [About this site](/about/)
 - [Open the content editor](/admin/)
-
-The project is intentionally minimal so the structure and conventions are easy to copy.

@@ -34,6 +34,7 @@ export type CollectionItem = {
     imageAltText?: string;
     name?: string;
     description?: string;
+    summary?: string;
     ingredients?: Ingredient[];
     steps?: string[];
     prepTime?: string;
@@ -66,7 +67,6 @@ export type PageData = {
     post: CollectionItem[];
     author: CollectionItem[];
     recipe: CollectionItem[];
-    pages: CollectionItem[];
     myAuthors: Record<string, CollectionItem[]>;
   };
   settings: SiteSettings;

@@ -101,38 +101,6 @@ export default function (eleventyConfig) {
       });
   });
 
-  /**
-   * All pages (from pages/) as a named collection.
-   * Used by the omni-search component and the search results page.
-   */
-  eleventyConfig.addCollection("pages", (collection) =>
-    collection.getFilteredByGlob("pages/*.md"),
-  );
-
-  /**
-   * Group posts by author name.
-   *
-   * Author pages use this to render "All posts by ..." without a database
-   * or a runtime query. The key is the author's display name.
-   */
-  eleventyConfig.addCollection("myAuthors", (collection) => {
-    const posts = collection.getFilteredByGlob("posts/*.md");
-
-    return posts.reduce((authors, post) => {
-      const author = post.data.author;
-      if (!author) {
-        return authors;
-      }
-
-      if (!authors[author]) {
-        authors[author] = [];
-      }
-
-      authors[author].push(post);
-      return authors;
-    }, {});
-  });
-
   // Copy static files unchanged. The CMS and uploaded media are not templates.
   // Exclude docs/ from Eleventy's input glob so docs aren't built as pages.
   eleventyConfig.ignores.add("docs/**");
