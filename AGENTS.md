@@ -53,6 +53,7 @@ This is the `examples` branch with demo content. For a clean start, switch to `m
 - Markdown is plain content. Never put Nunjucks, Liquid, TSX, or Alpine attributes in `.md` files.
 - Layout, URL, and tags belong in `*.11tydata.js`, not in `.tsx` or front matter.
 - Use `{value}` for escaped text; use `html(content)` only for pre-rendered Markdown.
+- TSX here uses `jsx-async-runtime`, **not React**. Do not import React or use React-specific JSX (`onClick`, hooks, etc.).
 - No client-side JavaScript unless requested. When interactivity is needed, use Alpine.js (already included).
 - A new content type needs: directory data, types, layouts, listing page, CMS entry — all must stay in sync.
 - Never edit `_site/`. It is overwritten on every build.

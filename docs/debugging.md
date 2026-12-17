@@ -4,6 +4,16 @@ Common issues and how to fix them.
 
 ## Build errors
 
+### JSX / React issues
+
+This template uses `jsx-async-runtime`, **not React**. TSX files here are compiled by Bun and rendered to strings at build time.
+
+- Do **not** import from `react` or `react-dom`.
+- Do **not** use React hooks, event handlers, or JSX features specific to React (`onClick`, `useState`, `useEffect`, etc.).
+- The `html()` function from `jsx-async-runtime` renders raw HTML/Markdown strings: `{html(data.content ?? "")}`.
+- Use `{value}` for escaped text interpolation (standard JSX).
+- Client-side interactivity uses Alpine.js via `x-` attributes, not React.
+
 ### `Expected ">" but found "."`
 
 Bun's TSX parser does not support dots in HTML attribute names (e.g. `x-on:click.outside`, `:key`). Workaround: use `html()` from `jsx-async-runtime` to render the attribute as a raw string:
