@@ -9,6 +9,7 @@ Read ONLY the doc(s) relevant to your task. Do NOT read `docs/config.md`, `_incl
 | Doc | What it covers |
 |---|---|
 | `docs/add-page.md` | Adding, editing, or deleting a regular page |
+| `docs/assets.md` | Adding images and other static files |
 | `docs/collection.md` | Creating a new content type from scratch |
 | `docs/collection-body.md` | Variation: items with a Markdown body field |
 | `docs/collection-data.md` | Variation: items with structured data only |
