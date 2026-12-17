@@ -36,7 +36,7 @@ export default function Author(data: PageData) {
           <script>
             {html(`
               document.addEventListener("DOMContentLoaded", function () {
-                var map = L.map("author-map").setView([${lat}, ${lng}], 3);
+                var map = L.map("author-map").setView([${lat}, ${lng}], 4);
                 L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
                   maxZoom: 18,
                   attribution: "© <a href='https://openstreetmap.org/copyright'>OpenStreetMap</a>",
