@@ -29,19 +29,13 @@ export function Base({
           settings={settings}
         />
         <body>
-          <a class="skip-link" href="#main">
-            Skip to content
-          </a>
-
           <header>
             <em>
               <a href="/">{settings.title}</a>
             </em>
             <Nav entries={collections.nav} currentUrl={page.url} />
           </header>
-
           <main id="main">{children}</main>
-
           <Footer />
         </body>
       </html>
