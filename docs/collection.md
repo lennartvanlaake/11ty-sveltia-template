@@ -9,10 +9,11 @@ Create a new content type, e.g. `pets`. All files listed below must stay in sync
 Create `<name>/<name>.11tydata.js`:
 
 ```js
+/// pets/pets.11tydata.js
 export default {
-  layout: "layouts/<name>.tsx",
-  tags: ["<name>"],
-  permalink: (data) => `/<name>/${data.page.fileSlug}/`,
+  layout: "layouts/pet.tsx",
+  tags: ["pets"],
+  permalink: (data) => `/pets/${data.page.fileSlug}/`,
 };
 ```
 
@@ -139,3 +140,8 @@ Check:
 - `bun test` validates `admin/collections.ts`.
 - Front matter field names and CMS field names match.
 - Check if the pages are rendered in `_site` based on their slug (`_site/pets/rover.html`)
+
+## More info
+
+- see `list-collections.md` for creating list-based pages
+- see `advaned-collections.md` for more complex flows

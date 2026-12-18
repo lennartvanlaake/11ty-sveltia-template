@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { expect, test } from "bun:test";
 import type { CmsConfig } from "@sveltia/cms";
-import cmsConfig from "../../admin/config.ts";
+import cmsConfig from "../admin/config.ts";
 
 type CmsCollection = NonNullable<CmsConfig["collections"]>[number];
 const collections = cmsConfig.collections as CmsCollection[];
