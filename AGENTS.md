@@ -10,7 +10,8 @@ This is the `main` branch — ready to build from scratch. If you need example p
 
 | Task | Do |
 |---|---|
-| Add a page | Create `pages/<slug>.md` with front matter (`title`, optional `eleventyNavigation`). No other files needed. |
+| Add a page (default layout) | Create `pages/<slug>.md` with front matter (`title`, optional `eleventyNavigation`). No other files needed. See `docs/add-page.md`. |
+| Add a page (custom layout) | Create `pages/<slug>.md` with `layout: layouts/<name>.tsx` in front matter. Create the layout first — see `docs/templates.md`. |
 | Add nav entry | Add `eleventyNavigation: { key, title, order }` to any page's front matter. |
 | Add a collection | Create `<name>/` dir + `.11tydata.js` + sample `.md` + extend `_includes/types.ts` + add layout + add CMS entry. See `docs/collection.md`. |
 | Change styles | Edit `_includes/assets/css/site.css`. See `docs/styling.md`. |
