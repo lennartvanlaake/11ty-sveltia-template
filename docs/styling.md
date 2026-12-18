@@ -1,27 +1,48 @@
 # Styling
 
-All styles are in a single CSS file inlined into `<head>`.
+Styles are inlined into `<head>` as `<style>` tags at build time. There are three tiers, each with a different scope.
 
-## Where styles live
+## Tier 1: Global styles
 
-`_includes/assets/css/site.css` — The only CSS file. It is read at build time and inlined into every page via `<style>` in the `<Head>` component.
+`_includes/assets/css/site.css` — loaded by the `<Head>` component on every page. Use this for base element styles, custom properties, and layout grid.
 
-## Conventions
+## Tier 2: Layout styles
 
-- Change CSS custom properties at the top of the file to adapt the template to a new brand.
-- Use `--` custom properties for colours, spacing, and radii.
-- Target elements by semantic HTML elements and attributes (`[aria-current]`, `[data-current]`) rather than adding classes when possible.
-- Styles are global. Use specific selectors to avoid conflicts.
+`_includes/layouts/<name>.css` — loaded by the corresponding layout TSX file. Scope styles to that page type by nesting under `[data-current="<section>"]` or a class on the layout's wrapper element.
+
+## Tier 3: Component styles
+
+`_includes/components/<name>.css` — loaded by whichever layout or component uses that component. Keep these self-contained so they can be dropped into any layout without side effects.
+
+## Loading CSS in TSX
+
+Use the `loadCss` helper from `_includes/lib/css.ts`:
+
+```ts
+import { loadCss } from "../lib/css";
+
+// At module scope (read once per build):
+const css = loadCss("_includes/layouts/<name>.css");
+
+// Or inside a component for dev-mode reactivity:
+const css = loadCss("_includes/assets/css/site.css");
+```
+
+## When to use each tier
+
+| Tier | File location | Scope | Use for |
+|---|---|---|---|
+| Global | `_includes/assets/css/site.css` | Every page | Custom properties, reset, typography, nav, footer |
+| Layout | `_includes/layouts/<name>.css` | One page type | Page-specific sections, hero, grids |
+| Component | `_includes/components/<name>.css` | One component | Self-contained widgets (search, cards, maps) |
 
 ## Adding a new style
 
-Add your rule to `_includes/assets/css/site.css`. Run the build afterwards:
+1. **Global** — add the rule to `_includes/assets/css/site.css`.
+2. **Layout-specific** — create `_includes/layouts/<name>.css` and import it in the layout TSX via `loadCss`.
+3. **Component-specific** — create `_includes/components/<name>.css` and import it where the component is used via `loadCss`.
 
-```sh
-bun run build
-```
-
-The CSS is re-read on every build, so changes take effect immediately. If using `bun run serve`, restart the server to pick up CSS changes.
+CSS is re-read on every build. Restart `bun run serve` to pick up changes.
 
 ## Design tokens
 

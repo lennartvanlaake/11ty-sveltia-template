@@ -1,6 +1,5 @@
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
 import { html } from "jsx-async-runtime";
+import { loadCss } from "../lib/css";
 import type { SiteSettings } from "../types";
 
 type HeadProps = {
@@ -11,11 +10,7 @@ type HeadProps = {
 };
 
 export function Head({ title, description, generator, settings }: HeadProps) {
-  // Read on every render so `bun run serve` picks up CSS edits.
-  const css = readFileSync(
-    join(process.cwd(), "_includes/assets/css/site.css"),
-    "utf8",
-  );
+  const css = loadCss("_includes/assets/css/site.css");
 
   return (
     <head>
