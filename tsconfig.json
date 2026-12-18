@@ -7,8 +7,10 @@
     "jsxImportSource": "jsx-async-runtime",
     "strict": true,
     "noEmit": true,
+    "allowImportingTsExtensions": true,
     "skipLibCheck": true,
-    "types": ["node"]
+    "types": ["node", "bun-types"]
   },
-  "include": ["_includes/**/*.ts", "_includes/**/*.tsx"]
+  "include": ["_includes/**/*.ts", "_includes/**/*.tsx", "admin/**/*.ts", "tests/**/*.ts"],
+  "exclude": ["node_modules"]
 }

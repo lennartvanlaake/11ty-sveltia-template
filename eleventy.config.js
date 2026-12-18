@@ -3,7 +3,6 @@ import { randomUUID } from "node:crypto";
 import { mkdirSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
-import yaml from "js-yaml";
 import { jsxToString } from "jsx-async-runtime";
 
 const cacheDir = join(process.cwd(), ".cache", "tsx");
@@ -29,6 +28,22 @@ async function loadTemplate(inputPath) {
 }
 
 /**
+ * Build the CMS admin entry point from TypeScript.
+ * Writes admin/index.js so Eleventy's passthrough copy picks it up.
+ */
+function buildCmsEntry() {
+  const adminDir = join(process.cwd(), "admin");
+  execFileSync("bun", [
+    "build",
+    join(adminDir, "index.ts"),
+    "--target", "browser",
+    "--format", "esm",
+    "--outfile", join(adminDir, "index.js"),
+    "--external", "react", // Sveltia bundles its own React
+  ], { timeout: 30_000 });
+}
+
+/**
  * Eleventy configuration.
  *
  * This project deliberately keeps the build small:
@@ -44,6 +59,9 @@ export default function (eleventyConfig) {
     buildVersion += 1;
     rmSync(cacheDir, { recursive: true, force: true });
     mkdirSync(cacheDir, { recursive: true });
+
+    // Build CMS entry from TypeScript so the admin passthrough copy is up to date.
+    buildCmsEntry();
   });
 
   /**
@@ -68,9 +86,6 @@ export default function (eleventyConfig) {
       };
     },
   });
-
-  // Sveltia writes site settings as YAML; teach Eleventy to read .yml data.
-  eleventyConfig.addDataExtension("yml", (contents) => yaml.load(contents));
 
   // Merge directory data with front matter instead of replacing it.
   // https://www.11ty.dev/docs/data-deep-merge/

@@ -2,7 +2,7 @@
 
 Static site template with TSX layouts, Markdown content, Sveltia CMS, and Alpine.js for interactivity.
 
-To keep context lean, read only what the task routing below specifies. When a doc references a source file (`_includes/types.ts`, `admin/config.yml`, `<name>.11tydata.js`), read the first 20-30 lines — they show the current state more precisely than prose descriptions.
+To keep context lean, read only what the task routing below specifies. When a doc references a source file (`_includes/types.ts`, `admin/config.ts`, `admin/collections.ts`, `<name>.11tydata.js`), read the first 20-30 lines — they show the current state more precisely than prose descriptions.
 
 This is the `main` branch — ready to build from scratch. If you need example patterns as a reference, switch to the `examples` branch: `git switch examples`. See `docs/branches.md` for details.
 
@@ -19,23 +19,23 @@ This is the `main` branch — ready to build from scratch. If you need example p
 | After change | Run |
 |---|---|
 | Any `.md` content file | `bun run build` |
-| Any `.tsx`, `.js`, `.yml` source file | `bun run build && bun run typecheck` |
-| `admin/config.yml` | `bun run build && bun test` |
+| Any `.tsx`, `.js`, `.ts` source file | `bun run build && bun run typecheck` |
+| `admin/config.ts` or `admin/collections.ts` | `bun run build && bun test` (runs `tests/alignment.test.ts`) |
 
 ## Doc reference
 
 | Doc | What it covers |
 |---|---|
-| `docs/branches.md` | Differences between the `main` and `examples` branches |
-| `docs/add-page.md` | Adding, editing, or deleting a regular page |
-| `docs/assets.md` | Adding images and other static files |
-| `docs/collection.md` | Creating a new content type from scratch |
-| `docs/collection.md` (variants section) | Variations: Markdown body, structured data only, relation |
-| `docs/templates.md` | Adding or editing TSX layouts and components |
-| `docs/frontend.md` | Adding client-side interactivity with Alpine.js |
-| `docs/styling.md` | Adding or editing CSS |
-| `docs/config.md` | Changing Eleventy build configuration |
-| `docs/debugging.md` | Fixing broken builds, type errors, and other issues |
+| [branches.md](docs/branches.md) | Differences between the `main` and `examples` branches |
+| [add-page.md](docs/add-page.md) | Adding, editing, or deleting a regular page |
+| [assets.md](docs/assets.md) | Adding images and other static files |
+| [collection.md](docs/collection.md) | Creating a new content type from scratch |
+| [collection.md](docs/collection.md) (variants section) | Variations: Markdown body, structured data only, relation |
+| [templates.md](docs/templates.md) | Adding or editing TSX layouts and components |
+| [frontend.md](docs/frontend.md) | Adding client-side interactivity with Alpine.js |
+| [styling.md](docs/styling.md) | Adding or editing CSS |
+| [config.md](docs/config.md) | Changing Eleventy build configuration |
+| [debugging.md](docs/debugging.md) | Fixing broken builds, type errors, and other issues |
 
 ## Example task routing
 
@@ -49,8 +49,8 @@ This is the `main` branch — ready to build from scratch. If you need example p
 | Update front matter on an existing page | `docs/add-page.md` (fields section) |
 | Delete a page | `docs/add-page.md` (just remove the file) |
 | Delete an entire content type | `docs/collection.md` (reverse the steps) |
-| Add a field to an existing content type | `docs/collection.md` (variant section) + `_includes/types.ts` (first 35 lines) + `admin/config.yml` (first 75 lines) |
-| Change a CMS widget or label | `docs/collection.md` (CMS section in base or variant) |
+| Add a field to an existing content type | `docs/collection.md` (variant section) + `_includes/types.ts` (first 35 lines) + `admin/collections.ts` (first 75 lines) |
+| Change a CMS widget or label | `docs/collection.md` (CMS section in base or variant) + `admin/collections.ts` |
 | Fix a broken build or type error | `docs/debugging.md` |
 | Restyle the site | `docs/styling.md` |
 
@@ -60,7 +60,7 @@ This is the `main` branch — ready to build from scratch. If you need example p
 |---|---|
 | Any content file (.md in pages/, posts/, etc.) | `bun run build` |
 | Any layout, component, config, or type file | `bun run build && bun run typecheck` |
-| CMS config (admin/config.yml) | `bun run build && bun test` |
+| CMS config (admin/config.ts or admin/collections.ts) | `bun run build && bun test` |
 
 ## Rules
 
@@ -71,4 +71,4 @@ This is the `main` branch — ready to build from scratch. If you need example p
 - No client-side JavaScript unless requested. When interactivity is needed, use Alpine.js (already included).
 - A new content type needs: directory data, types, layouts, listing page, CMS entry — all must stay in sync.
 - Never edit `_site/`. It is overwritten on every build.
-- CMS field names in `admin/config.yml` must match Markdown front matter names exactly.
+- CMS field names in `admin/collections.ts` must match Markdown front matter names exactly.
