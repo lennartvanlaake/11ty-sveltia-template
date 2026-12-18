@@ -8,7 +8,7 @@ import cmsConfig from "../admin/config.ts";
 type CmsCollection = NonNullable<CmsConfig["collections"]>[number];
 const collections = cmsConfig.collections as CmsCollection[];
 
-const repoRoot = fileURLToPath(new URL("../..", import.meta.url));
+const repoRoot = fileURLToPath(new URL("..", import.meta.url));
 
 /**
  * Declarative contract for every CMS collection.

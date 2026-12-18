@@ -26,16 +26,16 @@ This is the `main` branch — ready to build from scratch. If you need example p
 
 | Doc | What it covers |
 |---|---|
-| `docs/branches.md` | Differences between the `main` and `examples` branches |
-| `docs/add-page.md` | Adding, editing, or deleting a regular page |
-| `docs/assets.md` | Adding images and other static files |
-| `docs/collection.md` | Creating a new content type from scratch |
-| `docs/collection.md` (variants section) | Variations: Markdown body, structured data only, relation |
-| `docs/templates.md` | Adding or editing TSX layouts and components |
-| `docs/frontend.md` | Adding client-side interactivity with Alpine.js |
-| `docs/styling.md` | Adding or editing CSS |
-| `docs/config.md` | Changing Eleventy build configuration |
-| `docs/debugging.md` | Fixing broken builds, type errors, and other issues |
+| [branches.md](docs/branches.md) | Differences between the `main` and `examples` branches |
+| [add-page.md](docs/add-page.md) | Adding, editing, or deleting a regular page |
+| [assets.md](docs/assets.md) | Adding images and other static files |
+| [collection.md](docs/collection.md) | Creating a new content type from scratch |
+| [collection.md](docs/collection.md) (variants section) | Variations: Markdown body, structured data only, relation |
+| [templates.md](docs/templates.md) | Adding or editing TSX layouts and components |
+| [frontend.md](docs/frontend.md) | Adding client-side interactivity with Alpine.js |
+| [styling.md](docs/styling.md) | Adding or editing CSS |
+| [config.md](docs/config.md) | Changing Eleventy build configuration |
+| [debugging.md](docs/debugging.md) | Fixing broken builds, type errors, and other issues |
 
 ## Example task routing
 

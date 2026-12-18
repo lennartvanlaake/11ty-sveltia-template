@@ -1,5 +1,5 @@
 {
-  "title": "Example Site",
-  "description": "A small Eleventy + Sveltia CMS starter with TSX templates.",
-  "url": "https://example.com"
+  "title": "Acme Engineering",
+  "description": "Three teams building the future of infrastructure, frontend, and data.",
+  "url": "https://acme-engineering.example"
 }
