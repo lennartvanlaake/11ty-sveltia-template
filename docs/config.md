@@ -9,6 +9,7 @@ This file is only relevant when changing how the build process works. Do not rea
 ## What it does
 
 - Compiles TSX templates via `bun build` and caches them by content hash.
+- Bundles `admin/index.ts` (Sveltia CMS entry point) into `admin/index.js` before each build.
 - Reads `_includes/assets/css/site.css` and inlines it into every page.
 - Registers collections (`nav`, `pages`, `myAuthors`).
 - Copies `admin/` and `assets/img/` as passthrough files.

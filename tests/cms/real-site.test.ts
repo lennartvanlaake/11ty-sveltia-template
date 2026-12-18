@@ -12,7 +12,7 @@ test("Eleventy compiles the real site", () => {
   const expectedFiles = [
     "index.html",
     "404.html",
-    "admin/config.yml",
+    "admin/index.js",
   ];
 
   // Optional listing pages — check only if source content exists.

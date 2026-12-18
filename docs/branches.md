@@ -31,7 +31,7 @@ The main branch removes all example content but keeps the infrastructure intact.
 | `pages/blog.md`, `pages/authors.md`, `pages/recipes.md`, `pages/search.md`, `pages/about.md` | Example listing pages |
 | `_includes/layouts/author.tsx`, `authors.tsx`, `blog.tsx`, `post.tsx`, `recipe.tsx`, `recipes.tsx` | Unused example layouts |
 | `_includes/components/back-link.tsx`, `post-list.tsx`, `omni-search.tsx` | Unused example components |
-| CMS collections for posts, authors, recipes | Removed from `admin/config.yml` |
+| CMS collections for posts, authors, recipes | Removed from `admin/config.ts` |
 | `pages`, `myAuthors` collections | Removed from `eleventy.config.js` |
 | `assets/img/jane-doe.*` | Example images |
 
@@ -45,7 +45,7 @@ The main branch removes all example content but keeps the infrastructure intact.
 | `_includes/types.ts` | Stripped to only used types |
 | `_includes/assets/css/site.css` | Minimal defaults only |
 | `eleventy.config.js` | Build config (minus example collections) |
-| `admin/config.yml` | CMS config (pages + settings only) |
+| `admin/config.ts` | CMS config (pages + settings only) |
 | `docs/` | All documentation |
 
 ## Recovering examples
@@ -57,3 +57,11 @@ git switch examples
 cat posts/hello-world.md  # read an example
 git switch main           # switch back
 ```
+
+You can copy specific examples using
+```sh
+git restore --source examples <filename>
+```
+
+
+

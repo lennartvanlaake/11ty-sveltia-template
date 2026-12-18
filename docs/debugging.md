@@ -47,11 +47,11 @@ The listing layout reads `data.collections.<tag>`. Ensure:
 
 ### CMS fields don't save
 
-CMS field names in `admin/config.yml` must match front matter field names exactly. Compare the `name:` value in YAML with the key in the Markdown file.
+CMS field names in `admin/config.ts` must match front matter field names exactly. Compare the `name:` value in the config with the key in the Markdown file.
 
 ### CMS collection not showing in editor
 
-Each CMS collection must reference an existing folder. Verify the `folder:` path in `admin/config.yml` exists and matches the content directory.
+Each CMS collection must reference an existing folder. Verify the `folder:` path in `admin/config.ts` exists and matches the content directory.
 
 ### "No results found" on search page
 
@@ -76,7 +76,7 @@ data.steps?.map(...)           // skip if undefined
 
 ### Tests fail after CMS changes
 
-`bun test` validates `admin/config.yml` against the Sveltia schema. Common failures:
+`bun test` validates `admin/config.ts` against the Sveltia schema. Common failures:
 
 - Missing required fields in a collection.
 - Invalid widget type.

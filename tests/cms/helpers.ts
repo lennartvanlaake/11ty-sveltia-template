@@ -1,4 +1,5 @@
 import { spawnSync } from "node:child_process";
+import config from "../../admin/config.ts";
 import {
   cpSync,
   existsSync,
@@ -90,7 +91,7 @@ export type FixtureSite = {
 export const repoRoot = fileURLToPath(new URL("../..", import.meta.url));
 
 export function loadCmsConfig(): CmsConfig {
-  return load(readFileSync(join(repoRoot, "admin/config.yml"), "utf8")) as CmsConfig;
+  return config as unknown as CmsConfig;
 }
 
 export function collectionExists(config: CmsConfig, name: string): boolean {
@@ -124,9 +125,9 @@ export function writeMarkdown(
   writeFileSync(filePath, `---\n${frontMatter}\n---\n\n${body.trim()}\n`, "utf8");
 }
 
-export function writeYaml(filePath: string, data: Record<string, unknown>): void {
+export function writeJson(filePath: string, data: Record<string, unknown>): void {
   mkdirSync(dirname(filePath), { recursive: true });
-  writeFileSync(filePath, dump(data, { noRefs: true, lineWidth: 100 }), "utf8");
+  writeFileSync(filePath, JSON.stringify(data, null, 2) + "\n", "utf8");
 }
 
 export function readHtml(siteDir: string, url: string): string {
@@ -280,7 +281,7 @@ function makeTokens(): FixtureTokens {
  *
  * The content is generated from the CMS field definitions, so the test is
  * independent of the repository's sample content. Only creates content for
- * CMS collections that actually exist in admin/config.yml.
+ * CMS collections that actually exist in admin/config.ts.
  */
 export function createFixtureSite(): FixtureSite {
   const config = loadCmsConfig();
@@ -400,8 +401,8 @@ export function createFixtureSite(): FixtureSite {
       body: tokens.homeBody,
     });
 
-    writeYaml(
-      join(root, "_data", "settings.yml"),
+    writeJson(
+      join(root, "_data", "settings.json"),
       valuesFor(settingsFields, {
         title: tokens.settingsTitle,
         description: tokens.settingsDescription,
