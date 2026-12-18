@@ -108,6 +108,24 @@ Rules:
 - Use `slug: "{{fields.<field>}}"` when the collection has no `title` field. Slug goes into the url.
 
 
+### 6. Add the collection to the alignment test
+
+Add an entry to `expectedCollections` in `tests/cms/alignment.test.ts`:
+
+```ts
+{
+  name: "pets",
+  folder: "pets",
+  fields: ["name", "species", "body"],
+  layout: "layouts/pets.tsx",
+  dataFile: "pets/pets.11tydata.js",
+},
+```
+
+The test validates the folder, fields, layout file, and data file all exist
+and match the CMS config. Without this entry the test will fail.
+
+
 ## Verify
 
 ```sh
@@ -118,6 +136,6 @@ bun test
 
 Check:
 
-- `bun test` validates `admin/config.ts`.
+- `bun test` validates `admin/collections.ts`.
 - Front matter field names and CMS field names match.
 - Check if the pages are rendered in `_site` based on their slug (`_site/pets/rover.html`)

@@ -20,8 +20,10 @@
   "devDependencies": {
     "@11ty/eleventy": "^3.1.8",
     "@sveltia/cms": "0.261.0",
+    "@types/js-yaml": "^4.0.9",
     "@types/node": "^26.6.6",
     "ajv": "^8.20.0",
+    "bun-types": "^1.4.5",
     "js-yaml": "^4.1.0",
     "jsx-async-runtime": "^3.0.1",
     "typescript": "^7.0.2"
