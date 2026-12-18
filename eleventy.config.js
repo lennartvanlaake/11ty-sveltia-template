@@ -8,23 +8,37 @@ import { jsxToString } from "jsx-async-runtime";
 const cacheDir = join(process.cwd(), ".cache", "tsx");
 let buildVersion = 0;
 
+/**
+ * Serialize bun build calls to avoid races when Eleventy compiles
+ * multiple TSX templates in parallel.
+ */
+let buildLock = Promise.resolve();
+
 async function loadTemplate(inputPath) {
+  // Wait for any in-flight bun build to finish
+  await buildLock;
+
   const outfile = join(cacheDir, `${randomUUID()}.mjs`);
+  const result = (async () => {
+    execFileSync("bun", [
+      "build",
+      inputPath,
+      "--target", "bun",
+      "--format", "esm",
+      "--outfile", outfile,
+    ], { timeout: 30_000 });
 
-  execFileSync("bun", [
-    "build",
-    inputPath,
-    "--target", "bun",
-    "--format", "esm",
-    "--outfile", outfile,
-  ], { timeout: 30_000 });
+    try {
+      const mod = await import(pathToFileURL(outfile).href);
+      return mod.default;
+    } finally {
+      rmSync(outfile, { force: true });
+    }
+  })();
 
-  try {
-    const mod = await import(pathToFileURL(outfile).href);
-    return mod.default;
-  } finally {
-    rmSync(outfile, { force: true });
-  }
+  // Chain the lock so subsequent calls wait for this one
+  buildLock = result.catch(() => {});
+  return result;
 }
 
 /**
