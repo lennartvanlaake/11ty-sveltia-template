@@ -60,29 +60,12 @@ species: Dog
 Rover is a friendly dog.
 ```
 
-### 4a. Add list-page (if needed)
-
-If you created a listing layout, create `pages/<name>s.md`:
-
-```md
----
-title: Pets
-description: All pets.
-layout: layouts/pets.tsx
-permalink: /pets/index.html
-eleventyNavigation:
-  key: pets
-  title: Pets
-  order: 5
----
-```
-
-
-Do not create a separate Sveltia file collection for this page. The existing `pages` collection already edits it via the layout override in front matter.
+If you want a page that lists all items in this collection (e.g. `/pets/`),
+see [`list-collections.md`](list-collections.md).
 
 ### 5. Add the Sveltia CMS collection
 
-Add to `admin/config.ts` under `collections:`:
+Add to `admin/collections.ts` under `collections:`:
 
 ```ts
 {
@@ -100,18 +83,13 @@ Add to `admin/config.ts` under `collections:`:
 },
 ```
 
-
-Only include `image` and `imageAltText` when the image actually exists in `assets/img/` or is a valid external URL.
-Rules:
-
 - IMPORTANT: CMS field names must match Markdown front matter names exactly.
 - Do not add fields that are already supplied by `*.11tydata.js` (layout, tags, permalink).
-- Use `slug: "{{fields.<field>}}"` when the collection has no `title` field. Slug goes into the url.
-
+- Use `slug: "{{slug}}"` (filename-derived) when filenames are meaningful identifiers.   Use `slug: "{{fields.<field>}}"` when a front matter field (e.g. `name`) should drive the URL. Slug goes into the permalink.
 
 ### 6. Add the collection to the alignment test
 
-Add an entry to `expectedCollections` in `tests/cms/alignment.test.ts`:
+Add an entry to `expectedCollections` in `tests/alignment.test.ts`:
 
 ```ts
 {
@@ -126,6 +104,8 @@ Add an entry to `expectedCollections` in `tests/cms/alignment.test.ts`:
 The test validates the folder, fields, layout file, and data file all exist
 and match the CMS config. Without this entry the test will fail.
 
+For more complex collection setups (relations, file-based collections, etc.),
+see [`advanced-collections.md`](advanced-collections.md).
 
 ## Verify
 
@@ -141,7 +121,4 @@ Check:
 - Front matter field names and CMS field names match.
 - Check if the pages are rendered in `_site` based on their slug (`_site/pets/rover.html`)
 
-## More info
 
-- see `list-collections.md` for creating list-based pages
-- see `advaned-collections.md` for more complex flows

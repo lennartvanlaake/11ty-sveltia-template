@@ -4,7 +4,7 @@ We are assuming that content, types, 11tydata.js and CMS config exists in accord
 
 ### 1. Create the listing layout
 If you need a page with access to all the collection items, create `_includes/layouts/<name>s.tsx`. 
-Use `data.collecitons.<name>` -> <name> should match 
+Use `data.collections.<name>` -> <name> should match 
   ``` tags: ["<name>"] ``` in `<name>/<name>.11tydata.js`:
  Example:
 
