@@ -106,8 +106,10 @@ Add an entry to `expectedCollections` in `tests/alignment.test.ts`:
 The test validates the folder, fields, layout file, and data file all exist
 and match the CMS config. Without this entry the test will fail.
 
-For more complex collection setups (relations, file-based collections, etc.),
-see [`advanced-collections.md`](advanced-collections.md).
+For more complex collection setups — relations, file-based collections,
+polymorphic variants, or collections without detail pages — see
+[`advanced-collections.md`](advanced-collections.md) and
+[`polymorphism.md`](polymorphism.md).
 
 ## Verify
 

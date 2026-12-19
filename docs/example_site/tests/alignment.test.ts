@@ -23,11 +23,18 @@ const expectedCollections = [
     /** Folder-based entry collection */
     folder: "pages",
     /** Field names that should appear in the CMS config */
-    fields: ["title", "description", "eleventyNavigation", "body"],
+    fields: ["title", "layout", "description", "eleventyNavigation", "body", "slides"],
     /** Layout file referenced by the directory data file */
     layout: "layouts/page.tsx",
     /** Directory data file that sets layout, tags, permalink */
     dataFile: "pages/pages.11tydata.js",
+  },
+  {
+    name: "pets",
+    folder: "pets",
+    fields: ["title", "type", "breed", "indoorOnly", "napSpot", "walkingDistance", "favoriteToy", "body"],
+    layout: "layouts/cat.tsx", // any variant layout works for the test
+    dataFile: "pets/pets.11tydata.js",
   },
   {
     name: "settings",

@@ -49,6 +49,8 @@ You can reach us at hello@example.com.
   - `order` — Position relative to other nav entries. Lower values come first.
 - Body — Plain Markdown. Do not add template syntax or HTML.
 
+For pages that need structured data beyond Markdown (carousels, team rosters, galleries), see [`polymorphism.md`](polymorphism.md).
+
 ### 3. Verify
 
 ```sh

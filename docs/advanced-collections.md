@@ -1,7 +1,9 @@
 
 ## Complex data
 
-For a full reference example of structured data, see `docs/example_site/recipes/` and `docs/example_site/_includes/layouts/recipe.tsx`.
+For a full reference example of structured data, see `docs/example_site/recipes/`
+and `docs/example_site/_includes/layouts/recipe.tsx`. For polymorphic variants,
+see [`polymorphism.md`](polymorphism.md).
 
 **Directory data** — use `slugify` for URL from title:
 
@@ -103,6 +105,9 @@ Jane is a writer.
 
 **Grouping by relation** — add collection in `eleventy.config.js` to group items by the related field (see `docs/config.md` for the pattern).
 
+
+For polymorphic collections (different fields per variant like cats/dogs) and
+collections without per-item detail pages, see [`polymorphism.md`](polymorphism.md).
 
 ## Optional: custom ordering
 

@@ -48,6 +48,8 @@ const posts = {
 
 // Regular pages — Markdown files in pages/.
 // Layout and URL come from pages/pages.11tydata.js.
+// One-off pages with different data shapes (carousels) use
+// conditional fields gated by the layout field.
 const pages = {
   name: "pages",
   label: "Pages",
@@ -57,6 +59,12 @@ const pages = {
   slug: "{{slug}}",
   fields: [
     { label: "Title", name: "title", widget: "string" },
+    {
+      label: "Layout",
+      name: "layout",
+      widget: "hidden",
+      default: "layouts/page.tsx",
+    },
     {
       label: "Description",
       name: "description",
@@ -79,6 +87,25 @@ const pages = {
       name: "body",
       widget: "markdown",
       hint: "Plain Markdown. Do not add template syntax here.",
+      required: false,
+    },
+    // Carousel slides — shown when layout is layouts/carousel.tsx
+    {
+      label: "Slides",
+      name: "slides",
+      widget: "list",
+      required: false,
+      condition: { field: "layout", value: "layouts/carousel.tsx" },
+      fields: [
+        { label: "Image", name: "image", widget: "image" },
+        { label: "Alt Text", name: "alt", widget: "string" },
+        {
+          label: "Caption",
+          name: "caption",
+          widget: "string",
+          required: false,
+        },
+      ],
     },
   ],
 } satisfies CollectionEntry;
@@ -179,6 +206,62 @@ const recipes = {
   ],
 } satisfies CollectionEntry;
 
+// Pets — polymorphic collection with type-specific fields.
+// Layout is derived from the `type` field via eleventyComputed.
+const pets = {
+  name: "pets",
+  label: "Pets",
+  label_singular: "Pet",
+  folder: "pets",
+  create: true,
+  slug: "{{slug}}",
+  fields: [
+    { label: "Name", name: "title", widget: "string" },
+    {
+      label: "Type",
+      name: "type",
+      widget: "select",
+      options: ["cat", "dog"],
+    },
+    { label: "Breed", name: "breed", widget: "string", required: false },
+    // Cat-specific
+    {
+      label: "Indoor Only",
+      name: "indoorOnly",
+      widget: "boolean",
+      condition: { field: "type", value: "cat" },
+    },
+    {
+      label: "Favorite Nap Spot",
+      name: "napSpot",
+      widget: "string",
+      required: false,
+      condition: { field: "type", value: "cat" },
+    },
+    // Dog-specific
+    {
+      label: "Walking Distance",
+      name: "walkingDistance",
+      widget: "string",
+      required: false,
+      condition: { field: "type", value: "dog" },
+    },
+    {
+      label: "Favorite Toy",
+      name: "favoriteToy",
+      widget: "string",
+      required: false,
+      condition: { field: "type", value: "dog" },
+    },
+    {
+      label: "Biography",
+      name: "body",
+      widget: "markdown",
+      required: false,
+    },
+  ],
+} satisfies CollectionEntry;
+
 // Site settings live in _data/settings.json.
 const settings = {
   name: "settings",
@@ -198,4 +281,4 @@ const settings = {
   ],
 } satisfies CollectionEntry;
 
-export const collections = [posts, pages, authors, recipes, settings];
+export const collections = [posts, pages, authors, recipes, pets, settings];

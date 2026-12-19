@@ -19,6 +19,12 @@ export type NavEntry = {
   };
 };
 
+export type Slide = {
+  image: string;
+  alt: string;
+  caption?: string;
+};
+
 export type Ingredient = {
   item: string;
   amount: string;
@@ -41,6 +47,13 @@ export type CollectionItem = {
     prepTime?: string;
     cookTime?: string;
     servings?: number;
+    // Polymorphic pet fields
+    type?: string;
+    breed?: string;
+    indoorOnly?: boolean;
+    napSpot?: string;
+    walkingDistance?: string;
+    favoriteToy?: string;
   };
 };
 
@@ -61,6 +74,14 @@ export type PageData = {
   prepTime?: string;
   cookTime?: string;
   servings?: number;
+  slides?: Slide[];
+  // Polymorphic pet fields
+  type?: string;
+  breed?: string;
+  indoorOnly?: boolean;
+  napSpot?: string;
+  walkingDistance?: string;
+  favoriteToy?: string;
   page: {
     url: string;
     date: Date;
@@ -71,6 +92,7 @@ export type PageData = {
     author: CollectionItem[];
     recipe: CollectionItem[];
     pages: CollectionItem[];
+    pet: CollectionItem[];
     myAuthors: Record<string, CollectionItem[]>;
   };
   settings: SiteSettings;
