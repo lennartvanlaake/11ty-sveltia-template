@@ -15,7 +15,9 @@ Built with [Eleventy](https://www.11ty.dev/), [TSX](https://github.com/mdubroff/
 - 11ty: Filesystem based = less config to take care off. Stable. Fast
 - Alpine.jS: Quick and easy client-side JS. Small bundle. Flexible enough to make all sorts of fancy things.
 
-Point your agent at AGENTS.md and give it a spin. If you are curious about local AI and want to get up and running quickly, download a server (such as LmStudio[https://lmstudio.ai/download], llama.cpp[https://llama-cpp.com/] or llamafile [https://docs.mozilla.ai/llamafile]) and an agent harness (for instance Pi[https://pi.dev]) and link them (see for instance this[https://patloeber.com/gemma-4-pi-agent])
+Point your agent at AGENTS.md and give it a spin.
+
+If you are curious about local AI and want to get up and running quickly, download a server (such as LmStudio[https://lmstudio.ai/download], llama.cpp[https://llama-cpp.com/] or llamafile [https://docs.mozilla.ai/llamafile]) and an agent harness (for instance Pi[https://pi.dev]) and link them (see for instance this[https://patloeber.com/gemma-4-pi-agent])
 
 ## Important
 
