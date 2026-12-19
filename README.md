@@ -1,5 +1,5 @@
 
-# ArtStuTemp (Artificial Stupidity Template)
+# ArtStuTemp (Artificial Stupidity Template) — Beta
 
 <img width="256" height="256" alt="weird horse" src="https://github.com/user-attachments/assets/78e90a89-7f16-4855-ad33-4a4bc139e48a" />
 
