@@ -4,20 +4,20 @@
 <img width="256" height="256" alt="weird horse" src="https://github.com/user-attachments/assets/78e90a89-7f16-4855-ad33-4a4bc139e48a" />
 
 
-Writing proper frontend code is hard enough for semi-intelligent humans. It is even harder for stupid LLMs. Too many options and a lot of the are horrible. WordPress and friends are insecure, slow, expensive and annoying. React's use<whatever> makes my eyeballs hurt. 
+Writing proper frontend code is hard enough for semi-intelligent humans. It is even harder for stupid LLMs. Too many options and a lot of them are horrible. WordPress and friends are insecure, slow, expensive and annoying. React's use<whatever> makes my eyeballs hurt. 
 
-ArtStuTemp seeks to give our dumb little assistants a fighting chance at making websites that are reasonable to maintain, decently structured and easy to host in a secure and cheap way. Yes, Claude Fable can probably do all of this in one prompt, but money is expensive. I'd like to give our little laptop-gremlins a chance at making semi-decent websites for your resume or your grandma's bridge club. 
+ArtStuTemp seeks to give our dumb little assistants a fighting chance at making websites that are reasonable to maintain, decently structured and easy to host in a secure and cheap way. Yes, Claude can probably do all of this in one prompt, but money is expensive. I'd like to give our little laptop-gremlins a chance at making semi-decent websites for your resume or your grandma's bridge club. 
 
 Built with [Eleventy](https://www.11ty.dev/), [TSX](https://github.com/mdubroff/jsx-async-runtime) layouts, [Sveltia CMS](https://github.com/sveltia/sveltia-cms), and [Alpine.js](https://alpinejs.dev/).
 
-- Sveltia: Git based CMS. Open source. Stable. Git based = free hosting
+- Sveltia: Git based CMS. Open source. Stable. Free hosting
 - TSX: Allows use of components while avoiding React complexities. Allows for strict type checks
-- 11ty: Filesystem based = less config to take care off. Stable. Fast
-- Alpine.jS: Quick and easy client-side JS. Small bundle. Flexible enough to make all sorts of fancy things.
+- 11ty: Filesystem based = less config to take care of. Stable. Fast
+- Alpine.js: Quick and easy client-side JS. Small bundle. Flexible enough to make all sorts of fancy things
 
 Point your agent at AGENTS.md and give it a spin.
 
-If you are curious about local AI and want to get up and running quickly, download a server (such as LmStudio[https://lmstudio.ai/download], llama.cpp[https://llama-cpp.com/] or llamafile [https://docs.mozilla.ai/llamafile]) and an agent harness (for instance Pi[https://pi.dev]) and link them (see for instance this[https://patloeber.com/gemma-4-pi-agent])
+If you are curious about local AI and want to get up and running quickly, download a server (such as [LmStudio](https://lmstudio.ai/download), [llama.cpp](https://llama-cpp.com/) or [llamafile](https://docs.mozilla.ai/llamafile)) and an agent harness (for instance [Pi](https://pi.dev)) and link them (see for instance [this](https://patloeber.com/gemma-4-pi-agent))
 
 ## Important
 
@@ -62,7 +62,7 @@ bun run test        # run tests
 
 ## AI usage
 
-I have used DeepSeek Flash for many of the coding/refacotring tasks. Architectural choises are mine.
+I have used DeepSeek Flash for many of the coding/refactoring tasks. Architectural choices are mine.
 
 ## License
 
