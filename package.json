@@ -11,7 +11,8 @@
     "serve": "eleventy --serve",
     "debug": "DEBUG=* eleventy",
     "typecheck": "tsc --noEmit",
-    "test": "bun test tests/cms"
+    "check": "eleventy && bun test tests/alignment tests/links",
+    "test": "bun test tests/alignment tests/links"
   },
   "engines": {
     "bun": ">=1.4.4"

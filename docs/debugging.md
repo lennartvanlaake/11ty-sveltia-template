@@ -76,7 +76,7 @@ data.steps?.map(...)           // skip if undefined
 
 ### Tests fail after CMS changes
 
-`bun test` validates `admin/config.ts` against the Sveltia schema. Common failures:
+`bun test` runs CMS config alignment checks and link-integrity checks on `_site/`. Common failures from the CMS side:
 
 - Missing required fields in a collection.
 - Invalid widget type.

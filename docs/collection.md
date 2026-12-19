@@ -121,7 +121,7 @@ bun test
 
 Check:
 
-- `bun test` validates `admin/collections.ts`.
+- `bun test` validates CMS config alignment **and** checks for broken links in the built site.
 - Front matter field names and CMS field names match.
 - Check if the pages are rendered in `_site` based on their slug (`_site/pets/rover.html`)
 
