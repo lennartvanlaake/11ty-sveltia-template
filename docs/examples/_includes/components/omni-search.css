@@ -1,0 +1,48 @@
+/* Omni-search component */
+.search-label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: bold;
+}
+
+.search-input {
+  width: 100%;
+  max-width: 30rem;
+  padding: 0.5rem;
+  font-size: 1rem;
+  border: 1px solid var(--primary);
+  border-radius: var(--radius);
+}
+
+.search-results {
+  list-style: none;
+  padding: 0;
+  margin-top: 1rem;
+}
+
+.search-results li {
+  margin-bottom: 0.5rem;
+}
+
+.search-results a {
+  display: block;
+  padding: 0.5rem;
+  background: var(--secondary);
+  border-radius: var(--radius);
+  text-decoration: none;
+}
+
+.search-results a:hover {
+  text-decoration: underline;
+}
+
+.search-type {
+  display: inline-block;
+  font-size: 0.75rem;
+  padding: 0.1rem 0.4rem;
+  margin-left: 0.4rem;
+  background: var(--primary);
+  color: var(--secondary);
+  border-radius: var(--radius);
+  vertical-align: middle;
+}
