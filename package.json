@@ -1,9 +1,9 @@
 {
-  "name": "ArtStuTempl",
+  "name": "ArtStuTemp",
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "A Eleventy + Sveltia CMS starter using TSX templates built for artificial stupidity.",
+  "description": "Eleventy + Sveltia CMS starter with TSX templates, built for stupid models to build proper websites.",
   "packageManager": "bun@1.4.4",
   "scripts": {
     "build": "eleventy",
