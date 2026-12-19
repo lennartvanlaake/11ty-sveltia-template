@@ -4,6 +4,8 @@ Templates are TSX files that render to HTML at build time.
 
 ## Where templates live
 
+Working examples of all layouts and components are in `docs/example_site/_includes/`.
+
 | Directory | Purpose |
 |---|---|
 | `_includes/layouts/` | Full page layouts. Used as `layout: layouts/<name>.tsx` in front matter or directory data. |

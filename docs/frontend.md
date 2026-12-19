@@ -12,6 +12,8 @@ For a quick reference of available directives and patterns, see `docs/alpine.md`
 
 ## Examples in this repo
 
+Live examples of each pattern below can be found in `docs/example_site/` (layouts in `_includes/layouts/`, components in `_includes/components/`, search page in `pages/search.md`).
+
 ### Mobile nav toggle
 
 `_includes/components/nav.tsx` — A hamburger icon toggles the nav list visibility.

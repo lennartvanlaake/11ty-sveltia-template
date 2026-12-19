@@ -2,6 +2,8 @@
 
 Create a new content type, e.g. `pets`. All files listed below must stay in sync.
 
+For working examples of each collection type, see `docs/example_site/` — it contains a complete set of posts, recipes (structured data), and authors (relation).
+
 ## Steps
 
 ### 1. Create the directory data file

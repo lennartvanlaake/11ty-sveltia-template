@@ -4,7 +4,7 @@ Static site template with TSX layouts, Markdown content, Sveltia CMS, and Alpine
 
 To keep context lean, read only what the task routing below specifies. When a doc references a source file (`_includes/types.ts`, `admin/config.yml`, `<name>.11tydata.js`), read the first 20-30 lines — they show the current state more precisely than prose descriptions.
 
-This is the `main` branch — ready to build from scratch. If you need example patterns as a reference, switch to the `examples` branch: `git switch examples`. See `docs/branches.md` for details.
+This is the `main` branch — ready to build from scratch. If you need example patterns as a reference, see `docs/example_site/`.
 
 ## Quick reference
 
@@ -27,7 +27,7 @@ This is the `main` branch — ready to build from scratch. If you need example p
 
 | Doc | What it covers |
 |---|---|
-| [branches.md](docs/branches.md) | Differences between the `main` and `examples` branches |
+| [docs/example_site/](docs/example_site/) | Complete example site with pages, posts, authors, recipes, layouts, and CMS config |
 | [add-page.md](docs/add-page.md) | Adding, editing, or deleting a regular page |
 | [assets.md](docs/assets.md) | Adding images and other static files |
 | [collection.md](docs/collection.md) | Creating a new content type from scratch |

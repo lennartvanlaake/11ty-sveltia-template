@@ -1,6 +1,8 @@
 
 ## Complex data
 
+For a full reference example of structured data, see `docs/example_site/recipes/` and `docs/example_site/_includes/layouts/recipe.tsx`.
+
 **Directory data** — use `slugify` for URL from title:
 
 ```js
@@ -54,6 +56,8 @@ steps?: string[];
 
 
 ## Relations (authors, categories)
+
+For a full reference example of relations, see `docs/example_site/authors/` and `docs/example_site/posts/`.
 
 Differences from the base steps above:
 

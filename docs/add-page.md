@@ -6,6 +6,8 @@ Add a new regular page, e.g. `/about/`, `/contact/`.
 
 ### 1. Choose your layout
 
+Example pages are available in `docs/example_site/pages/` for reference.
+
 **Using the default layout** (most pages):
 
 The directory data at `pages/pages.11tydata.js` supplies `layouts/page.tsx` automatically. No layout front matter needed.
