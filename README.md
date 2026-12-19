@@ -1,6 +1,8 @@
 
 # ArtStuTemp
+
 <img width="256" height="256" alt="weird horse" src="https://github.com/user-attachments/assets/78e90a89-7f16-4855-ad33-4a4bc139e48a" />
+
 
 Writing proper frontend code is hard enough for semi-intelligent humans. It is even harder for stupid LLMs. Too many options and a lot of the are horrible. WordPress and friends are insecure, slow, expensive and annoying. React's use<whatever> makes my eyeballs hurt. 
 
